@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<title>Approach — Integrative Advising</title>
+	<link rel="stylesheet" href="shared.css" />
+	<style>
+		.phase-card {
+			border: 1px solid rgba(140, 180, 120, 0.12);
+			border-radius: 18px;
+			padding: 44px 36px;
+			background: rgba(10, 18, 10, 0.55);
+			backdrop-filter: blur(16px);
+			text-align: center;
+			opacity: 0;
+			transform: translateY(50px);
+			transition: border-color 0.4s, background 0.4s;
+			box-shadow: 0 10px 50px rgba(0,0,0,0.45);
+			max-width: 560px;
+			width: 100%;
+		}
+		.phase-card:hover {
+			border-color: rgba(140, 180, 120, 0.3);
+			background: rgba(20, 35, 20, 0.45);
+		}
+		.phase-icon {
+			font-size: 36px;
+			margin-bottom: 16px;
+			display: block;
+			color: var(--color-accent, rgba(230, 245, 120, 0.6));
+		}
+		.phase-label {
+			font-size: 10px;
+			letter-spacing: 3px;
+			text-transform: uppercase;
+			color: var(--color-accent, rgba(230, 245, 120, 0.55));
+			margin-bottom: 12px;
+		}
+		.phase-card h3 {
+			font-family: 'Playfair Display', serif;
+			font-size: 26px;
+			font-weight: 400;
+			color: var(--color-heading, #f8fcf2);
+			margin-bottom: 14px;
+		}
+		.phase-card p {
+			font-size: 14px;
+			line-height: 1.8;
+			color: var(--color-body, rgba(215, 230, 190, 0.6));
+			font-weight: 300;
+		}
+		.disciplines-grid {
+			display: grid;
+			grid-template-columns: repeat(4, 1fr);
+			gap: 16px;
+			max-width: 700px;
+			width: 100%;
+		}
+		@media (max-width: 768px) {
+			.disciplines-grid { grid-template-columns: repeat(2, 1fr); max-width: 360px; }
+		}
+		.discipline-chip {
+			border: 1px solid rgba(140, 180, 120, 0.1);
+			border-radius: 10px;
+			padding: 16px 12px;
+			background: rgba(10, 18, 10, 0.4);
+			backdrop-filter: blur(10px);
+			text-align: center;
+			opacity: 0;
+			transform: translateY(20px);
+			transition: border-color 0.3s, background 0.3s;
+		}
+		.discipline-chip:hover {
+			border-color: rgba(140, 180, 120, 0.25);
+			background: rgba(20, 35, 20, 0.35);
+		}
+		.discipline-chip span {
+			font-size: 12px;
+			color: var(--color-body, rgba(215, 230, 190, 0.6));
+			font-weight: 400;
+			letter-spacing: 0.5px;
+		}
+		.session-flow {
+			display: flex;
+			flex-direction: column;
+			gap: 0;
+			max-width: 600px;
+			width: 100%;
+		}
+		.flow-step {
+			display: flex;
+			align-items: flex-start;
+			gap: 20px;
+			padding: 24px 0;
+			border-bottom: 1px solid rgba(140, 180, 120, 0.06);
+			opacity: 0;
+			transform: translateY(25px);
+		}
+		.flow-step:last-child { border-bottom: none; }
+		.flow-num {
+			font-family: 'Playfair Display', serif;
+			font-size: 24px;
+			color: var(--color-accent, rgba(230, 245, 120, 0.5));
+			flex-shrink: 0;
+			line-height: 1;
+			min-width: 30px;
+		}
+		.flow-text h4 {
+			font-family: 'Playfair Display', serif;
+			font-size: 17px;
+			font-weight: 400;
+			color: var(--color-heading, #f8fcf2);
+			margin-bottom: 4px;
+		}
+		.flow-text p {
+			font-size: 13px;
+			line-height: 1.7;
+			color: var(--color-body, rgba(215, 230, 190, 0.5));
+			font-weight: 300;
+		}
+	</style>
+	<script type="importmap">
+	{
+		"imports": {
+			"three": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/webgpu": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/tsl": "https://unpkg.com/three@0.183.0/build/three.tsl.js",
+			"three/addons/": "https://unpkg.com/three@0.183.0/examples/jsm/"
+		}
+	}
+	</script>
+</head>
+<body>
+	<div class="progress-bar" id="progressBar"></div>
+
+	<nav class="nav-float visible" id="navFloat">
+		<a class="nav-logo" href="index.html">Integrative Advising</a>
+		<div class="nav-links">
+			<a href="about.html">About</a>
+			<a href="philosophy.html">Philosophy</a>
+			<a href="approach.html" class="active">Approach</a>
+			<a href="pricing.html">Pricing</a>
+			<a href="testimonials.html">Testimonials</a>
+		</div>
+		<button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+	</nav>
+	<div class="nav-mobile-overlay" id="navMobileOverlay">
+		<a href="about.html">About</a>
+		<a href="philosophy.html">Philosophy</a>
+		<a href="approach.html">Approach</a>
+		<a href="pricing.html">Pricing</a>
+		<a href="testimonials.html">Testimonials</a>
+	</div>
+
+	<div id="scroll-container">
+		<!-- Section 0: Hero -->
+		<section class="section page-hero" data-stage="0">
+			<span class="page-hero-tag" data-reveal data-delay="1">How the Work Actually Works</span>
+			<h1 data-reveal data-delay="2">Three movements.<br>One <em>living</em> process.</h1>
+			<p class="page-hero-sub" data-reveal data-delay="3">This isn't a formula. It's a rhythm — a way of moving through complexity that honors both the science and the mystery of what it means to grow.</p>
+			<div class="scroll-hint" data-reveal data-delay="4">
+				<span>Unfold</span>
+				<div class="scroll-line"></div>
+			</div>
+		</section>
+
+		<!-- Section 1: Phase 1 — Map the Terrain -->
+		<section class="section flex-col-center" data-stage="1">
+			<div class="phase-card" data-reveal data-delay="1">
+				<span class="phase-icon">◯</span>
+				<div class="phase-label">Phase One</div>
+				<h3>Map the Terrain</h3>
+				<p>We begin by seeing the full landscape of your life — not just the presenting issue, but the connections between your health, relationships, career, creative expression, and inner world. Using both conversation and intuitive perception, we build a map that no single discipline could create alone.</p>
+			</div>
+		</section>
+
+		<!-- Section 2: Phase 2 — Read the Roots -->
+		<section class="section flex-col-center" data-stage="2">
+			<div class="phase-card" data-reveal data-delay="1">
+				<span class="phase-icon">◎</span>
+				<div class="phase-label">Phase Two</div>
+				<h3>Read the Roots</h3>
+				<p>Beneath every visible pattern lies an invisible one. This phase draws on psychic perception, somatic awareness, and cross-disciplinary insight to identify the root structures that conventional approaches have missed or fragmented. This is where the real territory reveals itself.</p>
+			</div>
+		</section>
+
+		<!-- Section 3: Phase 3 — Cultivate Growth -->
+		<section class="section flex-col-center" data-stage="3">
+			<div class="phase-card" data-reveal data-delay="1">
+				<span class="phase-icon">✦</span>
+				<div class="phase-label">Phase Three</div>
+				<h3>Cultivate What Emerges</h3>
+				<p>With the full picture in view, we design a path forward — not a prescription, but a living strategy that evolves as you do. Some things need tending. Some need pruning. Some need to be left alone. The art is knowing which is which, moment by moment.</p>
+			</div>
+		</section>
+
+		<!-- Section 4: The Disciplines -->
+		<section class="section flex-col-center" data-stage="4">
+			<span class="section-label" data-reveal>The Toolkit</span>
+			<h2 class="section-heading" data-reveal data-delay="1">Drawing from <em>12+ disciplines</em><br>in a single conversation</h2>
+			<div class="disciplines-grid" style="margin-top: 30px;">
+				<div class="discipline-chip" data-reveal data-delay="1"><span>Psychology</span></div>
+				<div class="discipline-chip" data-reveal data-delay="1"><span>Somatic Healing</span></div>
+				<div class="discipline-chip" data-reveal data-delay="1"><span>Business Strategy</span></div>
+				<div class="discipline-chip" data-reveal data-delay="2"><span>Intuitive Perception</span></div>
+				<div class="discipline-chip" data-reveal data-delay="2"><span>Energy Work</span></div>
+				<div class="discipline-chip" data-reveal data-delay="2"><span>Nutrition Science</span></div>
+				<div class="discipline-chip" data-reveal data-delay="3"><span>Systems Thinking</span></div>
+				<div class="discipline-chip" data-reveal data-delay="3"><span>Spiritual Practice</span></div>
+				<div class="discipline-chip" data-reveal data-delay="3"><span>Movement Arts</span></div>
+				<div class="discipline-chip" data-reveal data-delay="4"><span>Neuroscience</span></div>
+				<div class="discipline-chip" data-reveal data-delay="4"><span>Creative Process</span></div>
+				<div class="discipline-chip" data-reveal data-delay="4"><span>Leadership Theory</span></div>
+			</div>
+		</section>
+
+		<!-- Section 5: What a Session Looks Like -->
+		<section class="section flex-col-center" data-stage="5">
+			<span class="section-label" data-reveal>Inside a Session</span>
+			<h2 class="section-heading" data-reveal data-delay="1">What it <em>actually</em> feels like</h2>
+			<div class="session-flow" style="margin-top: 30px;">
+				<div class="flow-step" data-reveal data-delay="1">
+					<span class="flow-num">01</span>
+					<div class="flow-text">
+						<h4>Arrival & Attunement</h4>
+						<p>We begin by arriving — settling into the space, naming what's present, and allowing your system to orient. No agenda. Just presence.</p>
+					</div>
+				</div>
+				<div class="flow-step" data-reveal data-delay="2">
+					<span class="flow-num">02</span>
+					<div class="flow-text">
+						<h4>Exploration & Perception</h4>
+						<p>Through dialogue, intuitive reading, and somatic awareness, we follow the thread of what's alive. Patterns reveal themselves. Connections emerge.</p>
+					</div>
+				</div>
+				<div class="flow-step" data-reveal data-delay="3">
+					<span class="flow-num">03</span>
+					<div class="flow-text">
+						<h4>Integration & Direction</h4>
+						<p>Insights are synthesized into clear, actionable understanding. Not a to-do list — a reorientation. You leave seeing your terrain with new eyes.</p>
+					</div>
+				</div>
+				<div class="flow-step" data-reveal data-delay="4">
+					<span class="flow-num">04</span>
+					<div class="flow-text">
+						<h4>The Space Between</h4>
+						<p>Growth doesn't stop when the session ends. The insights continue to metabolize. Patterns shift. New awareness settles into your daily life.</p>
+					</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 6: CTA -->
+		<section class="section cta-section" data-stage="6">
+			<h2 data-reveal>Ready to see what<br>this looks like <em>for you?</em></h2>
+			<p class="cta-sub" data-reveal data-delay="1">Every journey begins with a single conversation. Explore the ways we can work together — from a focused intensive to ongoing advisory.</p>
+			<a href="pricing.html" class="cta-btn" data-reveal data-delay="2">View Pricing →</a>
+		</section>
+	</div>
+
+	<footer class="site-footer">
+		<div class="site-footer-inner">
+			<div class="sf-brand">
+				<div class="sf-brand-name">Integrative Advising</div>
+				<p class="sf-brand-desc">Interdisciplinary guidance that reaches the roots conventional disciplines can't find.</p>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Explore</div>
+				<a href="about.html">About</a>
+				<a href="philosophy.html">Philosophy</a>
+				<a href="approach.html">Approach</a>
+				<a href="pricing.html">Pricing</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Resources</div>
+				<a href="testimonials.html">Testimonials</a>
+				<a href="javascript:void(0)">Field Notes</a>
+				<a href="javascript:void(0)">FAQ</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Connect</div>
+				<a href="javascript:void(0)">Book a Session</a>
+				<a href="javascript:void(0)">Contact</a>
+				<a href="javascript:void(0)">Instagram</a>
+			</div>
+		</div>
+		<div class="sf-bottom">
+			<span class="sf-copy">© 2025 Integrative Advising. All rights reserved.</span>
+			<div class="sf-socials">
+				<a href="javascript:void(0)">Instagram</a>
+				<a href="javascript:void(0)">LinkedIn</a>
+				<a href="javascript:void(0)">Substack</a>
+			</div>
+		</div>
+	</footer>
+
+	<script type="module">
+		import { initGrassEngine } from './grass-engine.js';
+
+		await initGrassEngine({
+			navAlwaysVisible: true,
+			cameraStart: [-5, 4, 16],
+			// Camera: orbits slowly around the field, dipping close for each phase card
+			cameraPath: [
+				[0.00, -5.0,  4.0, 16.0,  0, 1.0, 0, 20, 1, 1, 10, 12, 5, 1, 40],   // Hero — offset left
+				[0.14,  0.0,  2.5,  8.0,  0, 0.0, -2, 10, 1, 1,  6,  8, 5, 0.5, 20], // Phase 1 — close, ground level
+				[0.28,  6.0,  3.5, 12.0,  1, 0.5, 0, 12, 1, 1,  7, 10, 5, 0.5, 22],  // Phase 2 — orbit right
+				[0.42, -3.0,  2.0,  6.0, -1, 0.0, -3,  8, 1, 1,  5,  8, 5, 0.5, 18],  // Phase 3 — orbit left, very close
+				[0.56,  0.0,  8.0, 18.0,  0, 0.5, 0, 15, 1, 1,  8, 10, 5, 1, 30],    // Disciplines — pulled back, aerial
+				[0.75,  3.0,  3.5, 14.0,  0, 0.0, 0, 10, 1, 1,  6, 10, 5, 0.5, 20],  // Session flow — natural
+				[1.00,  0.0,  2.0,  3.0,  0, -1.5, 0, 16, 1, 0, 20, 18, 19, 3, 12],  // CTA — immersed in grass
+			],
+			stageColors: [
+				{ at: 0.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.3, windAmplitude: 0.21, bladeHeight: 1.6, fogStart: 6.5, fogEnd: 12, fogIntensity: 1 },
+				{ at: 0.14, bladeBase: '#0e1e04', bladeTip: '#88a830', goldenTip: '#a09028', greenTip: '#3a6a10', mid: '#1d3e08', fog: '#000000', windSpeed: 0.5, windAmplitude: 0.08, bladeHeight: 1.2, fogStart: 4, fogEnd: 10, fogIntensity: 1 },
+				{ at: 0.42, bladeBase: '#0e1e04', bladeTip: '#d0c050', goldenTip: '#e0c840', greenTip: '#5a8a1a', mid: '#3d5e12', fog: '#000000', windSpeed: 1.8, windAmplitude: 0.3, bladeHeight: 2.0, fogStart: 7, fogEnd: 14, fogIntensity: 0.8 },
+				{ at: 0.75, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.3, windAmplitude: 0.21, bladeHeight: 1.6, fogStart: 6.5, fogEnd: 12, fogIntensity: 1 },
+				{ at: 1.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 0.8, windAmplitude: 0.15, bladeHeight: 0.8, fogStart: 3, fogEnd: 8, fogIntensity: 1 },
+			],
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<title>About — Integrative Advising</title>
+	<link rel="stylesheet" href="shared.css" />
+	<style>
+		/* Page-specific: portrait placeholder */
+		.portrait-frame {
+			width: 220px;
+			height: 280px;
+			border-radius: 20px;
+			border: 1px solid rgba(140, 180, 120, 0.15);
+			background: rgba(10, 18, 10, 0.5);
+			backdrop-filter: blur(12px);
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			opacity: 0;
+			transform: translateY(30px);
+			box-shadow: 0 12px 50px rgba(0,0,0,0.5);
+			overflow: hidden;
+		}
+		.portrait-frame .placeholder-icon {
+			font-size: 48px;
+			color: var(--color-accent, rgba(230, 245, 120, 0.3));
+		}
+		.values-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 24px;
+			max-width: 700px;
+			width: 100%;
+		}
+		@media (max-width: 768px) {
+			.values-grid { grid-template-columns: 1fr; max-width: 400px; }
+		}
+		.value-card {
+			border: 1px solid rgba(140, 180, 120, 0.1);
+			border-radius: 14px;
+			padding: 28px 24px;
+			background: rgba(10, 18, 10, 0.45);
+			backdrop-filter: blur(14px);
+			text-align: left;
+			opacity: 0;
+			transform: translateY(30px);
+			transition: border-color 0.4s, background 0.4s;
+		}
+		.value-card:hover {
+			border-color: rgba(140, 180, 120, 0.25);
+			background: rgba(20, 35, 20, 0.4);
+		}
+		.value-card h3 {
+			font-family: 'Playfair Display', serif;
+			font-size: 18px;
+			font-weight: 400;
+			color: var(--color-heading, #f8fcf2);
+			margin-bottom: 8px;
+		}
+		.value-card p {
+			font-size: 13px;
+			line-height: 1.7;
+			color: var(--color-body, rgba(215, 230, 190, 0.55));
+			font-weight: 300;
+		}
+	</style>
+	<script type="importmap">
+	{
+		"imports": {
+			"three": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/webgpu": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/tsl": "https://unpkg.com/three@0.183.0/build/three.tsl.js",
+			"three/addons/": "https://unpkg.com/three@0.183.0/examples/jsm/"
+		}
+	}
+	</script>
+</head>
+<body>
+	<div class="progress-bar" id="progressBar"></div>
+
+	<nav class="nav-float visible" id="navFloat">
+		<a class="nav-logo" href="index.html">Integrative Advising</a>
+		<div class="nav-links">
+			<a href="about.html" class="active">About</a>
+			<a href="philosophy.html">Philosophy</a>
+			<a href="approach.html">Approach</a>
+			<a href="pricing.html">Pricing</a>
+			<a href="testimonials.html">Testimonials</a>
+		</div>
+		<button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+			<span></span><span></span><span></span>
+		</button>
+	</nav>
+
+	<div class="nav-mobile-overlay" id="navMobileOverlay">
+		<a href="about.html">About</a>
+		<a href="philosophy.html">Philosophy</a>
+		<a href="approach.html">Approach</a>
+		<a href="pricing.html">Pricing</a>
+		<a href="testimonials.html">Testimonials</a>
+	</div>
+
+	<div id="scroll-container">
+		<!-- Section 0: Hero -->
+		<section class="section page-hero" data-stage="0">
+			<span class="page-hero-tag" data-reveal data-delay="1">The Person Behind the Practice</span>
+			<h1 data-reveal data-delay="2">Some people read books.<br>I read <em>fields.</em></h1>
+			<p class="page-hero-sub" data-reveal data-delay="3">Integrative advising didn't come from a textbook. It came from a lifetime of seeing what others miss — across disciplines, between the lines, and beneath the surface.</p>
+			<div class="scroll-hint" data-reveal data-delay="4">
+				<span>Discover</span>
+				<div class="scroll-line"></div>
+			</div>
+		</section>
+
+		<!-- Section 1: Origin Story -->
+		<section class="section flex-col-center" data-stage="1">
+			<span class="section-label" data-reveal>Origin</span>
+			<div class="portrait-frame" data-reveal data-delay="1">
+				<span class="placeholder-icon">✦</span>
+			</div>
+			<div class="content-block" data-reveal data-delay="2">
+				<p>For as long as I can remember, I've been the person others come to when nothing else has worked. Not because I have all the answers — but because I ask different questions.</p>
+				<p>My path has crossed through psychology, somatic healing, business strategy, spiritual practice, and intuitive perception. Not as a tourist — as a practitioner. Each discipline revealed a piece of the puzzle. None held the whole picture alone.</p>
+			</div>
+		</section>
+
+		<!-- Section 2: Timeline / Journey -->
+		<section class="section flex-col-center" data-stage="2">
+			<span class="section-label" data-reveal>The Journey</span>
+			<h2 class="section-heading" data-reveal data-delay="1">A path that <em>refused</em><br>to stay in one lane</h2>
+			<div class="timeline" style="margin-top: 40px;">
+				<div class="timeline-item" data-reveal data-delay="1">
+					<h4>Early Intuitive Awareness</h4>
+					<p>From childhood, a capacity to perceive patterns, emotions, and dynamics that others couldn't see — or wouldn't name. This wasn't learned. It was innate.</p>
+				</div>
+				<div class="timeline-item" data-reveal data-delay="2">
+					<h4>Formal Training Across Disciplines</h4>
+					<p>Years of study and practice spanning psychology, somatic work, business consulting, and energy-based healing. Each tradition illuminated — and each had blind spots.</p>
+				</div>
+				<div class="timeline-item" data-reveal data-delay="3">
+					<h4>The Integration</h4>
+					<p>The realization that the most persistent human challenges live in the spaces between disciplines. A new practice began to take shape — one that honors the whole terrain.</p>
+				</div>
+				<div class="timeline-item" data-reveal data-delay="4">
+					<h4>Integrative Advising</h4>
+					<p>Today, this work serves high-achieving individuals navigating complexity that no single framework can hold. The field is open. The roots are deep.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 3: Values -->
+		<section class="section flex-col-center" data-stage="3">
+			<span class="section-label" data-reveal>What I Stand On</span>
+			<h2 class="section-heading" data-reveal data-delay="1">The values that <em>shape</em> this work</h2>
+			<div class="values-grid" style="margin-top: 30px;">
+				<div class="value-card" data-reveal data-delay="1">
+					<h3>Wholeness Over Fragments</h3>
+					<p>You are not a collection of symptoms. Every part of your life informs every other. This work holds the full picture.</p>
+				</div>
+				<div class="value-card" data-reveal data-delay="2">
+					<h3>Honesty With Care</h3>
+					<p>I will name what I see — gently, directly, and without pretense. Growth requires truth. Truth requires trust.</p>
+				</div>
+				<div class="value-card" data-reveal data-delay="3">
+					<h3>Depth Before Speed</h3>
+					<p>Quick fixes create quick collapses. This work tends roots, not surfaces. Real change takes the time it takes.</p>
+				</div>
+				<div class="value-card" data-reveal data-delay="4">
+					<h3>Intuition As Intelligence</h3>
+					<p>The unseen is not unreal. Psychic perception and intuitive knowing are as rigorous as any data set — when honed with discipline.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 4: Pullquote -->
+		<section class="section flex-col-center" data-stage="4" style="min-height: 80vh;">
+			<p class="pullquote" data-reveal>"I didn't build a practice. I grew one — from every question I couldn't stop asking, every pattern I couldn't stop seeing, and every person who needed more than one answer."</p>
+			<span class="quote-attr" data-reveal data-delay="1">— Integrative Advising</span>
+		</section>
+
+		<!-- Section 5: CTA -->
+		<section class="section cta-section" data-stage="5">
+			<h2 data-reveal>Ready to work with<br>someone who <em>sees</em> the whole field?</h2>
+			<p class="cta-sub" data-reveal data-delay="1">This isn't about credentials on a wall. It's about what happens in the room — the clarity, the insight, the shift you didn't know was possible.</p>
+			<a href="index.html" class="cta-btn" data-reveal data-delay="2">Begin Your Journey →</a>
+		</section>
+	</div>
+
+	<footer class="site-footer">
+		<div class="site-footer-inner">
+			<div class="sf-brand">
+				<div class="sf-brand-name">Integrative Advising</div>
+				<p class="sf-brand-desc">Interdisciplinary guidance that reaches the roots conventional disciplines can't find.</p>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Explore</div>
+				<a href="about.html">About</a>
+				<a href="philosophy.html">Philosophy</a>
+				<a href="approach.html">Approach</a>
+				<a href="pricing.html">Pricing</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Resources</div>
+				<a href="testimonials.html">Testimonials</a>
+				<a href="javascript:void(0)">Field Notes</a>
+				<a href="javascript:void(0)">FAQ</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Connect</div>
+				<a href="javascript:void(0)">Book a Session</a>
+				<a href="javascript:void(0)">Contact</a>
+				<a href="javascript:void(0)">Instagram</a>
+			</div>
+		</div>
+		<div class="sf-bottom">
+			<span class="sf-copy">© 2025 Integrative Advising. All rights reserved.</span>
+			<div class="sf-socials">
+				<a href="javascript:void(0)">Instagram</a>
+				<a href="javascript:void(0)">LinkedIn</a>
+				<a href="javascript:void(0)">Substack</a>
+			</div>
+		</div>
+	</footer>
+
+	<script type="module">
+		import { initGrassEngine } from './grass-engine.js';
+
+		await initGrassEngine({
+			navAlwaysVisible: true,
+			cameraStart: [3, 5, 20],
+			// Unique camera journey: starts high/wide, swoops low through grass, rises for CTA
+			cameraPath: [
+				// [scroll, posX, posY, posZ, lookX, lookY, lookZ, focusDist, autoFocus, dofOn, focalLen, bokehScale, afSpeed, afMin, afMax]
+				[0.00,  3.0,  5.0, 20.0,  0, 1.0, 0, 22, 1, 1, 10, 12, 5, 1, 40],   // Hero — wide establishing
+				[0.20, -2.0,  3.0, 14.0,  0, 0.5, 0, 15, 1, 1,  8, 10, 5, 1, 30],   // Origin — closer, intimate
+				[0.40,  4.0,  2.0, 10.0,  1, 0.0, -2, 10, 1, 1,  6,  8, 5, 0.5, 20], // Timeline — low angle looking across
+				[0.60, -3.0,  6.0, 16.0, -1, 1.0, 0,  8, 1, 1,  5, 10, 5, 0.5, 18],  // Values — pulled back, elevated
+				[0.80,  0.0,  4.0, 22.0,  0, 2.0, 0,  5, 1, 1,  4, 14, 6, 1, 22],    // Pullquote — distant, dreamy
+				[1.00,  0.0,  2.0,  4.0,  0, -1.0, 0, 16, 1, 0, 20, 18, 19, 3, 12],  // CTA — intimate, close to grass
+			],
+			stageColors: [
+				{ at: 0.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.3, windAmplitude: 0.21, bladeHeight: 1.6, fogStart: 6.5, fogEnd: 12, fogIntensity: 1 },
+				{ at: 0.4, bladeBase: '#0e1e04', bladeTip: '#a8c848', goldenTip: '#b8a830', greenTip: '#3a6a10', mid: '#1d3e08', fog: '#000000', windSpeed: 0.8, windAmplitude: 0.15, bladeHeight: 1.8, fogStart: 5, fogEnd: 11, fogIntensity: 1 },
+				{ at: 0.8, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.5, windAmplitude: 0.25, bladeHeight: 1.6, fogStart: 6.5, fogEnd: 12, fogIntensity: 1 },
+				{ at: 1.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.0, windAmplitude: 0.18, bladeHeight: 0.9, fogStart: 4, fogEnd: 10, fogIntensity: 1 },
+			],
+		});
+	</script>
+</body>
+</html>

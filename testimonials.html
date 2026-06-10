@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<title>Testimonials — Integrative Advising</title>
+	<link rel="stylesheet" href="shared.css" />
+	<style>
+		.featured-testimonial {
+			border: 1px solid rgba(140, 180, 120, 0.12);
+			border-radius: 20px;
+			padding: 50px 44px;
+			background: rgba(10, 18, 10, 0.55);
+			backdrop-filter: blur(16px);
+			max-width: 680px;
+			width: 100%;
+			text-align: center;
+			opacity: 0;
+			transform: translateY(50px);
+			transition: border-color 0.4s;
+			box-shadow: 0 12px 60px rgba(0,0,0,0.5);
+		}
+		.featured-testimonial:hover {
+			border-color: rgba(140, 180, 120, 0.25);
+		}
+		.featured-testimonial blockquote {
+			font-family: 'Playfair Display', serif;
+			font-size: clamp(18px, 2.5vw, 26px);
+			font-weight: 400;
+			font-style: italic;
+			line-height: 1.6;
+			color: var(--color-heading, rgba(245, 250, 235, 0.92));
+			margin-bottom: 28px;
+		}
+		.featured-testimonial .ft-attr {
+			font-size: 13px;
+			letter-spacing: 1px;
+			color: var(--color-label, rgba(210, 230, 160, 0.6));
+			font-weight: 500;
+		}
+		.featured-testimonial .ft-role {
+			font-size: 12px;
+			color: var(--color-body, rgba(215, 230, 190, 0.4));
+			font-weight: 300;
+			margin-top: 6px;
+		}
+
+		.testimonial-grid {
+			display: grid;
+			grid-template-columns: repeat(2, 1fr);
+			gap: 24px;
+			max-width: 800px;
+			width: 100%;
+		}
+		@media (max-width: 768px) {
+			.testimonial-grid { grid-template-columns: 1fr; max-width: 420px; }
+		}
+
+		.test-card {
+			border: 1px solid rgba(140, 180, 120, 0.1);
+			border-radius: 16px;
+			padding: 32px 26px;
+			background: rgba(10, 18, 10, 0.45);
+			backdrop-filter: blur(14px);
+			text-align: left;
+			opacity: 0;
+			transform: translateY(35px);
+			transition: border-color 0.4s, background 0.4s;
+			box-shadow: 0 8px 36px rgba(0,0,0,0.35);
+		}
+		.test-card:hover {
+			border-color: rgba(140, 180, 120, 0.25);
+			background: rgba(20, 35, 20, 0.4);
+		}
+		.test-card blockquote {
+			font-family: 'Playfair Display', serif;
+			font-size: 16px;
+			font-weight: 400;
+			font-style: italic;
+			line-height: 1.6;
+			color: var(--color-heading, rgba(245, 250, 235, 0.88));
+			margin-bottom: 20px;
+		}
+		.test-card .tc-attr {
+			font-size: 12px;
+			letter-spacing: 0.5px;
+			color: var(--color-label, rgba(210, 230, 160, 0.5));
+			font-weight: 400;
+		}
+		.test-card .tc-role {
+			font-size: 11px;
+			color: var(--color-body, rgba(215, 230, 190, 0.35));
+			font-weight: 300;
+			margin-top: 4px;
+		}
+
+		.results-grid {
+			display: flex;
+			gap: 50px;
+			flex-wrap: wrap;
+			justify-content: center;
+		}
+		.result-item {
+			text-align: center;
+			opacity: 0;
+			transform: translateY(30px);
+		}
+		.result-num {
+			font-family: 'Playfair Display', serif;
+			font-size: clamp(36px, 4vw, 56px);
+			font-weight: 400;
+			color: var(--color-accent, rgba(235, 250, 130, 1));
+			line-height: 1;
+			text-shadow: 0 2px 20px rgba(0,0,0,0.5), 0 0 30px rgba(230, 245, 120, 0.12);
+		}
+		.result-label {
+			font-size: 13px;
+			letter-spacing: 0.5px;
+			color: var(--color-body, rgba(215, 230, 190, 0.5));
+			margin-top: 8px;
+			font-weight: 300;
+		}
+	</style>
+	<script type="importmap">
+	{
+		"imports": {
+			"three": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/webgpu": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/tsl": "https://unpkg.com/three@0.183.0/build/three.tsl.js",
+			"three/addons/": "https://unpkg.com/three@0.183.0/examples/jsm/"
+		}
+	}
+	</script>
+</head>
+<body>
+	<div class="progress-bar" id="progressBar"></div>
+
+	<nav class="nav-float visible" id="navFloat">
+		<a class="nav-logo" href="index.html">Integrative Advising</a>
+		<div class="nav-links">
+			<a href="about.html">About</a>
+			<a href="philosophy.html">Philosophy</a>
+			<a href="approach.html">Approach</a>
+			<a href="pricing.html">Pricing</a>
+			<a href="testimonials.html" class="active">Testimonials</a>
+		</div>
+		<button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+	</nav>
+	<div class="nav-mobile-overlay" id="navMobileOverlay">
+		<a href="about.html">About</a>
+		<a href="philosophy.html">Philosophy</a>
+		<a href="approach.html">Approach</a>
+		<a href="pricing.html">Pricing</a>
+		<a href="testimonials.html">Testimonials</a>
+	</div>
+
+	<div id="scroll-container">
+		<!-- Section 0: Hero -->
+		<section class="section page-hero" data-stage="0">
+			<span class="page-hero-tag" data-reveal data-delay="1">Growth Stories</span>
+			<h1 data-reveal data-delay="2">What happens when<br>someone finally <em>sees</em> you</h1>
+			<p class="page-hero-sub" data-reveal data-delay="3">These are the words of people who took the step — who trusted the process, did the work, and found something they didn't expect: themselves, whole.</p>
+			<div class="scroll-hint" data-reveal data-delay="4">
+				<span>Read Their Stories</span>
+				<div class="scroll-line"></div>
+			</div>
+		</section>
+
+		<!-- Section 1: Featured Testimonial -->
+		<section class="section flex-col-center" data-stage="1">
+			<div class="featured-testimonial" data-reveal data-delay="1">
+				<blockquote>"I came in thinking I had a career problem. Within the first hour, I realized it was a pattern that had been running my entire life — through my health, my marriage, my leadership style. No one had ever connected those dots before. That single session changed everything."</blockquote>
+				<div class="ft-attr">— Placeholder Name</div>
+				<div class="ft-role">CEO, Technology Company</div>
+			</div>
+		</section>
+
+		<!-- Section 2: Testimonial Grid -->
+		<section class="section flex-col-center" data-stage="2">
+			<span class="section-label" data-reveal>More Voices from the Field</span>
+			<div class="testimonial-grid" style="margin-top: 30px;">
+				<div class="test-card" data-reveal data-delay="1">
+					<blockquote>"I'd spent years in therapy and coaching. This was the first time someone spoke to all of it — the ambition, the exhaustion, the spiritual hunger — in one breath."</blockquote>
+					<div class="tc-attr">— Placeholder Name</div>
+					<div class="tc-role">Founder & Creative Director</div>
+				</div>
+				<div class="test-card" data-reveal data-delay="2">
+					<blockquote>"The intuitive perception was startling. Things I hadn't told anyone were named clearly and kindly. It wasn't magic — it was precision I'd never encountered before."</blockquote>
+					<div class="tc-attr">— Placeholder Name</div>
+					<div class="tc-role">VP of Operations, Fortune 200</div>
+				</div>
+				<div class="test-card" data-reveal data-delay="3">
+					<blockquote>"I've seen the best coaches, the best therapists. This is something else entirely. The cross-disciplinary lens revealed a pattern that had been invisible for decades."</blockquote>
+					<div class="tc-attr">— Placeholder Name</div>
+					<div class="tc-role">Physician & Author</div>
+				</div>
+				<div class="test-card" data-reveal data-delay="4">
+					<blockquote>"I was skeptical of the intuitive component. Then they described the exact dynamic in my family system that had taken three years of therapy to uncover — in the first twenty minutes."</blockquote>
+					<div class="tc-attr">— Placeholder Name</div>
+					<div class="tc-role">Managing Partner, Private Equity</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 3: Results / Outcomes -->
+		<section class="section flex-col-center" data-stage="3">
+			<span class="section-label" data-reveal>What's Taken Root</span>
+			<h2 class="section-heading" data-reveal data-delay="1">The numbers behind<br>the <em>transformation</em></h2>
+			<div class="results-grid" style="margin-top: 40px;">
+				<div class="result-item" data-reveal data-delay="1">
+					<div class="result-num">93%</div>
+					<div class="result-label">Report a Breakthrough</div>
+				</div>
+				<div class="result-item" data-reveal data-delay="2">
+					<div class="result-num">15+</div>
+					<div class="result-label">Years of Practice</div>
+				</div>
+				<div class="result-item" data-reveal data-delay="3">
+					<div class="result-num">12</div>
+					<div class="result-label">Disciplines Integrated</div>
+				</div>
+				<div class="result-item" data-reveal data-delay="4">
+					<div class="result-num">100%</div>
+					<div class="result-label">Confidential</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 4: Second Featured -->
+		<section class="section flex-col-center" data-stage="4" style="min-height: 80vh;">
+			<div class="divider" data-reveal></div>
+			<p class="pullquote" data-reveal data-delay="1">"For the first time in my life, I felt like someone wasn't just listening to the words — they were reading the whole story. The one I didn't even know how to tell yet."</p>
+			<span class="quote-attr" data-reveal data-delay="2">— Placeholder Name, Independent Artist</span>
+			<div class="divider" data-reveal data-delay="2"></div>
+		</section>
+
+		<!-- Section 5: More testimonials -->
+		<section class="section flex-col-center" data-stage="5">
+			<span class="section-label" data-reveal>From Every Walk of Life</span>
+			<div class="testimonial-grid" style="margin-top: 30px;">
+				<div class="test-card" data-reveal data-delay="1">
+					<blockquote>"After one intensive, I rewrote my entire approach to leadership. Not because I was told to — because I could finally see why the old way kept breaking."</blockquote>
+					<div class="tc-attr">— Placeholder Name</div>
+					<div class="tc-role">C-Suite Executive</div>
+				</div>
+				<div class="test-card" data-reveal data-delay="2">
+					<blockquote>"My chronic health issues had been 'managed' for a decade. This was the first time someone asked what they were trying to say. Within months, things shifted that hadn't moved in years."</blockquote>
+					<div class="tc-attr">— Placeholder Name</div>
+					<div class="tc-role">Wellness Entrepreneur</div>
+				</div>
+				<div class="test-card" data-reveal data-delay="3">
+					<blockquote>"I came for my business. I stayed for myself. This work doesn't separate the two — and that's exactly what I needed."</blockquote>
+					<div class="tc-attr">— Placeholder Name</div>
+					<div class="tc-role">Founder, SaaS Company</div>
+				</div>
+				<div class="test-card" data-reveal data-delay="4">
+					<blockquote>"The combination of strategic clarity and intuitive depth is unlike anything I've experienced. It's like having a board advisor, therapist, and mystic in one conversation."</blockquote>
+					<div class="tc-attr">— Placeholder Name</div>
+					<div class="tc-role">Portfolio Manager</div>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 6: CTA -->
+		<section class="section cta-section" data-stage="6">
+			<h2 data-reveal>Your story is<br>waiting to <em>unfold.</em></h2>
+			<p class="cta-sub" data-reveal data-delay="1">Every transformation starts with a willingness to be seen. When you're ready, the field is open.</p>
+			<a href="index.html" class="cta-btn" data-reveal data-delay="2">Begin Your Journey →</a>
+		</section>
+	</div>
+
+	<footer class="site-footer">
+		<div class="site-footer-inner">
+			<div class="sf-brand">
+				<div class="sf-brand-name">Integrative Advising</div>
+				<p class="sf-brand-desc">Interdisciplinary guidance that reaches the roots conventional disciplines can't find.</p>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Explore</div>
+				<a href="about.html">About</a>
+				<a href="philosophy.html">Philosophy</a>
+				<a href="approach.html">Approach</a>
+				<a href="pricing.html">Pricing</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Resources</div>
+				<a href="testimonials.html">Testimonials</a>
+				<a href="javascript:void(0)">Field Notes</a>
+				<a href="javascript:void(0)">FAQ</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Connect</div>
+				<a href="javascript:void(0)">Book a Session</a>
+				<a href="javascript:void(0)">Contact</a>
+				<a href="javascript:void(0)">Instagram</a>
+			</div>
+		</div>
+		<div class="sf-bottom">
+			<span class="sf-copy">© 2025 Integrative Advising. All rights reserved.</span>
+			<div class="sf-socials">
+				<a href="javascript:void(0)">Instagram</a>
+				<a href="javascript:void(0)">LinkedIn</a>
+				<a href="javascript:void(0)">Substack</a>
+			</div>
+		</div>
+	</footer>
+
+	<script type="module">
+		import { initGrassEngine } from './grass-engine.js';
+
+		await initGrassEngine({
+			navAlwaysVisible: true,
+			cameraStart: [2, 6, 20],
+			// Camera: gentle, meandering path — reflects warmth and trust of testimonials
+			cameraPath: [
+				[0.00,  2.0,  6.0, 20.0,  0, 1.0, 0, 22, 1, 1, 10, 12, 5, 1, 40],   // Hero — warm, inviting
+				[0.15, -1.0,  4.0, 15.0,  0, 0.5, 0, 16, 1, 1,  8, 14, 5, 1, 30],   // Featured — closer, intimate
+				[0.30,  3.0,  5.5, 18.0,  1, 0.8, 0, 14, 1, 1,  7, 10, 5, 1, 25],   // Grid — shifted, warm
+				[0.50, -2.0,  7.0, 16.0,  0, 1.2, 0, 10, 1, 1,  6, 10, 5, 0.5, 20],  // Results — elevated
+				[0.65,  0.0,  3.5, 22.0,  0, 1.8, 0,  6, 1, 1,  4, 16, 6, 1, 25],    // Second featured — dreamy distance
+				[0.80,  4.0,  5.0, 14.0,  1, 0.5, 0, 10, 1, 1,  6, 10, 5, 0.5, 20],  // More voices — natural
+				[1.00,  0.0,  2.0,  4.0,  0, -1.0, 0, 16, 1, 0, 20, 18, 19, 3, 12],  // CTA — grounded
+			],
+			stageColors: [
+				{ at: 0.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.2, windAmplitude: 0.2, bladeHeight: 1.6, fogStart: 6.5, fogEnd: 12, fogIntensity: 1 },
+				{ at: 0.3, bladeBase: '#0e1e04', bladeTip: '#d8c860', goldenTip: '#e0c840', greenTip: '#5a8a18', mid: '#3a5e10', fog: '#000000', windSpeed: 0.9, windAmplitude: 0.14, bladeHeight: 1.8, fogStart: 7, fogEnd: 13, fogIntensity: 0.9 },
+				{ at: 0.65, bladeBase: '#0e1e04', bladeTip: '#b8a838', goldenTip: '#c0a830', greenTip: '#3a6a10', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.4, windAmplitude: 0.22, bladeHeight: 1.6, fogStart: 6, fogEnd: 12, fogIntensity: 1 },
+				{ at: 1.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 0.8, windAmplitude: 0.15, bladeHeight: 0.9, fogStart: 4, fogEnd: 9, fogIntensity: 1 },
+			],
+		});
+	</script>
+</body>
+</html>

@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<title>Philosophy — Integrative Advising</title>
+	<link rel="stylesheet" href="shared.css" />
+	<style>
+		.principle-card {
+			border: 1px solid rgba(140, 180, 120, 0.1);
+			border-radius: 16px;
+			padding: 40px 32px;
+			background: rgba(10, 18, 10, 0.5);
+			backdrop-filter: blur(16px);
+			text-align: left;
+			opacity: 0;
+			transform: translateY(40px);
+			transition: border-color 0.4s, background 0.4s;
+			box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+		}
+		.principle-card:hover {
+			border-color: rgba(140, 180, 120, 0.25);
+			background: rgba(20, 35, 20, 0.4);
+		}
+		.principle-num {
+			font-family: 'Playfair Display', serif;
+			font-size: 36px;
+			color: var(--color-accent, rgba(230, 245, 120, 0.5));
+			margin-bottom: 16px;
+			line-height: 1;
+		}
+		.principle-card h3 {
+			font-family: 'Playfair Display', serif;
+			font-size: 22px;
+			font-weight: 400;
+			color: var(--color-heading, #f8fcf2);
+			margin-bottom: 12px;
+		}
+		.principle-card p {
+			font-size: 13px;
+			line-height: 1.7;
+			color: var(--color-body, rgba(215, 230, 190, 0.55));
+			font-weight: 300;
+		}
+		.contrast-block {
+			display: grid;
+			grid-template-columns: 1fr auto 1fr;
+			gap: 30px;
+			max-width: 800px;
+			width: 100%;
+			align-items: start;
+		}
+		.contrast-col {
+			opacity: 0;
+			transform: translateY(30px);
+		}
+		.contrast-col h4 {
+			font-family: 'Playfair Display', serif;
+			font-size: 18px;
+			font-weight: 400;
+			color: var(--color-heading, #f8fcf2);
+			margin-bottom: 16px;
+			text-align: center;
+		}
+		.contrast-col ul {
+			list-style: none;
+			padding: 0;
+		}
+		.contrast-col ul li {
+			font-size: 13px;
+			line-height: 1.7;
+			color: var(--color-body, rgba(215, 230, 190, 0.5));
+			font-weight: 300;
+			padding: 8px 0;
+			border-bottom: 1px solid rgba(140, 180, 120, 0.06);
+		}
+		.contrast-col.highlight ul li {
+			color: var(--color-body, rgba(215, 230, 190, 0.75));
+		}
+		.contrast-divider {
+			width: 1px;
+			height: 100%;
+			min-height: 200px;
+			background: linear-gradient(to bottom, transparent, rgba(180, 210, 140, 0.2), transparent);
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		@media (max-width: 768px) {
+			.contrast-block { grid-template-columns: 1fr; gap: 20px; }
+			.contrast-divider { width: 100%; height: 1px; min-height: 0; background: linear-gradient(to right, transparent, rgba(180, 210, 140, 0.2), transparent); }
+		}
+	</style>
+	<script type="importmap">
+	{
+		"imports": {
+			"three": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/webgpu": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/tsl": "https://unpkg.com/three@0.183.0/build/three.tsl.js",
+			"three/addons/": "https://unpkg.com/three@0.183.0/examples/jsm/"
+		}
+	}
+	</script>
+</head>
+<body>
+	<div class="progress-bar" id="progressBar"></div>
+
+	<nav class="nav-float visible" id="navFloat">
+		<a class="nav-logo" href="index.html">Integrative Advising</a>
+		<div class="nav-links">
+			<a href="about.html">About</a>
+			<a href="philosophy.html" class="active">Philosophy</a>
+			<a href="approach.html">Approach</a>
+			<a href="pricing.html">Pricing</a>
+			<a href="testimonials.html">Testimonials</a>
+		</div>
+		<button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+	</nav>
+	<div class="nav-mobile-overlay" id="navMobileOverlay">
+		<a href="about.html">About</a>
+		<a href="philosophy.html">Philosophy</a>
+		<a href="approach.html">Approach</a>
+		<a href="pricing.html">Pricing</a>
+		<a href="testimonials.html">Testimonials</a>
+	</div>
+
+	<div id="scroll-container">
+		<!-- Section 0: Hero -->
+		<section class="section page-hero" data-stage="0">
+			<span class="page-hero-tag" data-reveal data-delay="1">The Roots of This Work</span>
+			<h1 data-reveal data-delay="2">What if the problem<br>was never <em>you?</em></h1>
+			<p class="page-hero-sub" data-reveal data-delay="3">What if the real issue was that no one ever looked at your whole life as one living, interconnected system? That's where this philosophy begins.</p>
+			<div class="scroll-hint" data-reveal data-delay="4">
+				<span>Go Deeper</span>
+				<div class="scroll-line"></div>
+			</div>
+		</section>
+
+		<!-- Section 1: The Problem -->
+		<section class="section flex-col-center" data-stage="1">
+			<span class="section-label" data-reveal>The Problem</span>
+			<h2 class="section-heading" data-reveal data-delay="1">Modern expertise is <em>brilliant —</em><br>and profoundly fragmented</h2>
+			<div class="content-block" data-reveal data-delay="2" style="margin-top: 20px;">
+				<p>You see a therapist for your mind, a doctor for your body, a coach for your career, and a spiritual director for your soul. Each one is skilled. None of them talk to each other. The most important patterns in your life — the ones that connect everything — fall through the cracks between their offices.</p>
+				<p>This isn't a flaw in those practitioners. It's a flaw in the model. Integrative advising exists because the whole-person view has been missing from the conversation.</p>
+			</div>
+		</section>
+
+		<!-- Section 2: Conventional vs Integrative -->
+		<section class="section flex-col-center" data-stage="2">
+			<span class="section-label" data-reveal>A Different Lens</span>
+			<h2 class="section-heading" data-reveal data-delay="1">Conventional vs. <em>Integrative</em></h2>
+			<div class="contrast-block" style="margin-top: 40px;">
+				<div class="contrast-col" data-reveal data-delay="2">
+					<h4>Conventional</h4>
+					<ul>
+						<li>Treats symptoms in isolation</li>
+						<li>One discipline, one lens</li>
+						<li>Follows a predetermined protocol</li>
+						<li>Expertise lives in the practitioner</li>
+						<li>Progress measured by checklists</li>
+					</ul>
+				</div>
+				<div class="contrast-divider" data-reveal data-delay="2"></div>
+				<div class="contrast-col highlight" data-reveal data-delay="3">
+					<h4>Integrative</h4>
+					<ul>
+						<li>Traces patterns across your whole life</li>
+						<li>Draws from 12+ disciplines simultaneously</li>
+						<li>Follows what's alive in the moment</li>
+						<li>Wisdom emerges between advisor and client</li>
+						<li>Progress felt in the body, seen in the life</li>
+					</ul>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 3: Core Principles -->
+		<section class="section flex-col-center" data-stage="3">
+			<span class="section-label" data-reveal>Core Principles</span>
+			<h2 class="section-heading" data-reveal data-delay="1">The beliefs that <em>ground</em> everything</h2>
+			<div class="grid-3" style="margin-top: 30px;">
+				<div class="principle-card" data-reveal data-delay="1">
+					<div class="principle-num">01</div>
+					<h3>Everything Is Connected</h3>
+					<p>Your chronic back pain, your creative block, and your relationship pattern may share the same root. We follow the thread wherever it leads.</p>
+				</div>
+				<div class="principle-card" data-reveal data-delay="2">
+					<div class="principle-num">02</div>
+					<h3>The Body Knows First</h3>
+					<p>Before the mind understands, the body has already registered the truth. Somatic awareness isn't a supplement — it's a primary intelligence.</p>
+				</div>
+				<div class="principle-card" data-reveal data-delay="3">
+					<div class="principle-num">03</div>
+					<h3>Intuition Is Precision</h3>
+					<p>Psychic perception isn't vague. It's a highly refined form of pattern recognition that accesses information the conscious mind filters out.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 4: The Field Metaphor -->
+		<section class="section flex-col-center" data-stage="4" style="min-height: 80vh;">
+			<div class="divider" data-reveal></div>
+			<p class="pullquote" data-reveal data-delay="1">"You are not a machine to be fixed. You are a field to be tended — and everything growing in you has a reason for being there."</p>
+			<span class="quote-attr" data-reveal data-delay="2">— The Integrative Philosophy</span>
+			<div class="divider" data-reveal data-delay="2"></div>
+		</section>
+
+		<!-- Section 5: Deep Content Block -->
+		<section class="section flex-col-center" data-stage="5">
+			<span class="section-label" data-reveal>The Living System</span>
+			<h2 class="section-heading" data-reveal data-delay="1">Why we use the language<br>of <em>soil and seasons</em></h2>
+			<div class="content-block" data-reveal data-delay="2" style="margin-top: 20px;">
+				<p>Because growth is not linear. It has seasons of dormancy, seasons of explosive expansion, seasons of pruning. The agricultural metaphor isn't decorative — it's diagnostic. When we treat your life as a living system rather than a broken machine, entirely different solutions become visible.</p>
+				<p>Some things need more light. Some need less water. Some need to be uprooted entirely. The art of this work is knowing which is which — and having the courage to tend what's truly needed, not just what's comfortable.</p>
+			</div>
+		</section>
+
+		<!-- Section 6: CTA -->
+		<section class="section cta-section" data-stage="6">
+			<h2 data-reveal>Does this <em>resonate?</em></h2>
+			<p class="cta-sub" data-reveal data-delay="1">If you've felt like something deeper is going on — something no single expert has been able to name — you may have found the right soil.</p>
+			<a href="approach.html" class="cta-btn" data-reveal data-delay="2">See the Approach →</a>
+		</section>
+	</div>
+
+	<footer class="site-footer">
+		<div class="site-footer-inner">
+			<div class="sf-brand">
+				<div class="sf-brand-name">Integrative Advising</div>
+				<p class="sf-brand-desc">Interdisciplinary guidance that reaches the roots conventional disciplines can't find.</p>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Explore</div>
+				<a href="about.html">About</a>
+				<a href="philosophy.html">Philosophy</a>
+				<a href="approach.html">Approach</a>
+				<a href="pricing.html">Pricing</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Resources</div>
+				<a href="testimonials.html">Testimonials</a>
+				<a href="javascript:void(0)">Field Notes</a>
+				<a href="javascript:void(0)">FAQ</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Connect</div>
+				<a href="javascript:void(0)">Book a Session</a>
+				<a href="javascript:void(0)">Contact</a>
+				<a href="javascript:void(0)">Instagram</a>
+			</div>
+		</div>
+		<div class="sf-bottom">
+			<span class="sf-copy">© 2025 Integrative Advising. All rights reserved.</span>
+			<div class="sf-socials">
+				<a href="javascript:void(0)">Instagram</a>
+				<a href="javascript:void(0)">LinkedIn</a>
+				<a href="javascript:void(0)">Substack</a>
+			</div>
+		</div>
+	</footer>
+
+	<script type="module">
+		import { initGrassEngine } from './grass-engine.js';
+
+		await initGrassEngine({
+			navAlwaysVisible: true,
+			cameraStart: [0, 10, 24],
+			// Camera: starts high/contemplative, descends slowly, dips into grass at contrast section, rises for CTA
+			cameraPath: [
+				[0.00,  0.0, 10.0, 24.0,  0, 2.0, 0, 25, 1, 1, 10, 14, 5, 1, 40],   // Hero — high, distant, contemplative
+				[0.15,  2.0,  6.0, 18.0,  0, 0.5, 0, 18, 1, 1,  8, 12, 5, 1, 30],   // Problem — descending
+				[0.30, -4.0,  3.0, 12.0, -1, 0.0, -2, 12, 1, 1,  6, 10, 5, 0.5, 20], // Contrast — low, lateral sweep
+				[0.50,  5.0,  7.0, 16.0,  0, 1.0, 0,  8, 1, 1,  5,  8, 5, 0.5, 18],  // Principles — elevated, centered
+				[0.65, -2.0,  4.0, 20.0,  0, 1.5, 0,  5, 1, 1,  4, 16, 6, 1, 25],    // Pullquote — dreamy, soft focus
+				[0.80,  1.0,  5.0, 15.0,  0, 0.5, 0,  8, 1, 1,  6, 10, 5, 1, 20],    // Deep content — natural
+				[1.00,  0.0,  2.5,  5.0,  0, -1.0, 0, 16, 1, 0, 20, 18, 19, 3, 12],  // CTA — close to earth
+			],
+			stageColors: [
+				{ at: 0.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.0, windAmplitude: 0.18, bladeHeight: 1.6, fogStart: 6.5, fogEnd: 12, fogIntensity: 1 },
+				{ at: 0.3, bladeBase: '#0a1804', bladeTip: '#889830', goldenTip: '#a09028', greenTip: '#3a5a10', mid: '#1a3008', fog: '#000000', windSpeed: 0.6, windAmplitude: 0.1, bladeHeight: 1.4, fogStart: 5, fogEnd: 10, fogIntensity: 1 },
+				{ at: 0.65, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.2, windAmplitude: 0.2, bladeHeight: 1.8, fogStart: 6, fogEnd: 12, fogIntensity: 1 },
+				{ at: 1.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 0.8, windAmplitude: 0.15, bladeHeight: 0.9, fogStart: 4, fogEnd: 9, fogIntensity: 1 },
+			],
+		});
+	</script>
+</body>
+</html>

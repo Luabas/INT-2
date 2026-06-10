@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+	<title>Pricing — Integrative Advising</title>
+	<link rel="stylesheet" href="shared.css" />
+	<style>
+		.pricing-grid {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 24px;
+			max-width: 960px;
+			width: 100%;
+		}
+		@media (max-width: 768px) {
+			.pricing-grid { grid-template-columns: 1fr; max-width: 400px; }
+		}
+		.pricing-card {
+			border: 1px solid rgba(140, 180, 120, 0.12);
+			border-radius: 18px;
+			padding: 40px 28px;
+			background: rgba(10, 18, 10, 0.55);
+			backdrop-filter: blur(16px);
+			text-align: center;
+			opacity: 0;
+			transform: translateY(40px);
+			transition: border-color 0.4s, background 0.4s;
+			box-shadow: 0 8px 40px rgba(0,0,0,0.4);
+		}
+		.pricing-card:hover {
+			border-color: rgba(140, 180, 120, 0.3);
+			background: rgba(20, 35, 20, 0.45);
+		}
+		.pricing-card.featured {
+			border-color: rgba(180, 210, 140, 0.25);
+			background: rgba(15, 28, 15, 0.6);
+		}
+		.pricing-tier {
+			font-size: 10px;
+			letter-spacing: 3px;
+			text-transform: uppercase;
+			color: var(--color-accent, rgba(230, 245, 120, 0.6));
+			margin-bottom: 12px;
+			font-weight: 500;
+		}
+		.pricing-card h3 {
+			font-family: 'Playfair Display', serif;
+			font-size: 24px;
+			font-weight: 400;
+			color: var(--color-heading, #f8fcf2);
+			margin-bottom: 16px;
+		}
+		.pricing-amount {
+			font-family: 'Playfair Display', serif;
+			font-size: 40px;
+			color: var(--color-accent, rgba(230, 245, 120, 0.95));
+			line-height: 1;
+			text-shadow: 0 0 24px rgba(230, 245, 120, 0.15);
+		}
+		.pricing-period {
+			font-size: 13px;
+			font-family: 'Inter', sans-serif;
+			color: rgba(215, 230, 190, 0.45);
+			font-weight: 300;
+			margin-top: 4px;
+			margin-bottom: 20px;
+		}
+		.pricing-desc {
+			font-size: 13px;
+			line-height: 1.7;
+			color: var(--color-body, rgba(215, 230, 190, 0.55));
+			font-weight: 300;
+			margin-bottom: 24px;
+		}
+		.pricing-features {
+			list-style: none;
+			padding: 0;
+			text-align: left;
+			border-top: 1px solid rgba(140, 180, 120, 0.08);
+			padding-top: 20px;
+		}
+		.pricing-features li {
+			font-size: 12px;
+			line-height: 1.6;
+			color: var(--color-body, rgba(215, 230, 190, 0.5));
+			font-weight: 300;
+			padding: 6px 0;
+			padding-left: 18px;
+			position: relative;
+		}
+		.pricing-features li::before {
+			content: '✦';
+			position: absolute;
+			left: 0;
+			color: var(--color-accent, rgba(230, 245, 120, 0.4));
+			font-size: 8px;
+			top: 9px;
+		}
+		.pricing-card .cta-btn {
+			margin-top: 24px;
+			width: 100%;
+			justify-content: center;
+			padding: 12px 24px;
+			font-size: 11px;
+			opacity: 1;
+			transform: none;
+		}
+		.faq-section {
+			max-width: 640px;
+			width: 100%;
+		}
+		.faq-item {
+			border-bottom: 1px solid rgba(140, 180, 120, 0.08);
+			padding: 24px 0;
+			opacity: 0;
+			transform: translateY(20px);
+		}
+		.faq-item h4 {
+			font-family: 'Playfair Display', serif;
+			font-size: 17px;
+			font-weight: 400;
+			color: var(--color-heading, #f8fcf2);
+			margin-bottom: 8px;
+		}
+		.faq-item p {
+			font-size: 13px;
+			line-height: 1.7;
+			color: var(--color-body, rgba(215, 230, 190, 0.5));
+			font-weight: 300;
+		}
+	</style>
+	<script type="importmap">
+	{
+		"imports": {
+			"three": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/webgpu": "https://unpkg.com/three@0.183.0/build/three.webgpu.js",
+			"three/tsl": "https://unpkg.com/three@0.183.0/build/three.tsl.js",
+			"three/addons/": "https://unpkg.com/three@0.183.0/examples/jsm/"
+		}
+	}
+	</script>
+</head>
+<body>
+	<div class="progress-bar" id="progressBar"></div>
+
+	<nav class="nav-float visible" id="navFloat">
+		<a class="nav-logo" href="index.html">Integrative Advising</a>
+		<div class="nav-links">
+			<a href="about.html">About</a>
+			<a href="philosophy.html">Philosophy</a>
+			<a href="approach.html">Approach</a>
+			<a href="pricing.html" class="active">Pricing</a>
+			<a href="testimonials.html">Testimonials</a>
+		</div>
+		<button class="nav-hamburger" id="navHamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+	</nav>
+	<div class="nav-mobile-overlay" id="navMobileOverlay">
+		<a href="about.html">About</a>
+		<a href="philosophy.html">Philosophy</a>
+		<a href="approach.html">Approach</a>
+		<a href="pricing.html">Pricing</a>
+		<a href="testimonials.html">Testimonials</a>
+	</div>
+
+	<div id="scroll-container">
+		<!-- Section 0: Hero -->
+		<section class="section page-hero" data-stage="0">
+			<span class="page-hero-tag" data-reveal data-delay="1">Ways to Work Together</span>
+			<h1 data-reveal data-delay="2">Invest in the growth<br>that <em>lasts.</em></h1>
+			<p class="page-hero-sub" data-reveal data-delay="3">This work is for people ready to go deeper than quick fixes. Three ways to begin — each one tailored to where you are and what you need.</p>
+			<div class="scroll-hint" data-reveal data-delay="4">
+				<span>Explore Options</span>
+				<div class="scroll-line"></div>
+			</div>
+		</section>
+
+		<!-- Section 1: Pricing Cards -->
+		<section class="section flex-col-center" data-stage="1">
+			<span class="section-label" data-reveal>Choose Your Path</span>
+			<div class="pricing-grid" style="margin-top: 20px;">
+				<div class="pricing-card" data-reveal data-delay="1">
+					<div class="pricing-tier">Intensive</div>
+					<h3>3-Hour Deep Dive</h3>
+					<div class="pricing-amount">$1,500</div>
+					<div class="pricing-period">one session</div>
+					<p class="pricing-desc">A single, focused session that goes where years of appointments haven't. We map the full terrain and surface the root pattern holding everything in place.</p>
+					<ul class="pricing-features">
+						<li>3-hour integrative session</li>
+						<li>Full terrain mapping across all life domains</li>
+						<li>Intuitive + cross-disciplinary perception</li>
+						<li>Post-session synthesis document</li>
+						<li>One follow-up check-in (30 min)</li>
+					</ul>
+					<a href="index.html" class="cta-btn">Begin →</a>
+				</div>
+
+				<div class="pricing-card featured" data-reveal data-delay="2">
+					<div class="pricing-tier">Monthly Advisory</div>
+					<h3>Ongoing Cultivation</h3>
+					<div class="pricing-amount">$3,500<span class="pricing-suffix">+</span></div>
+					<div class="pricing-period">per month</div>
+					<p class="pricing-desc">Sustained, integrative guidance month over month. Each session builds on the last — tending new growth, clearing what resurfaces, keeping your momentum rooted.</p>
+					<ul class="pricing-features">
+						<li>Two 90-minute sessions per month</li>
+						<li>Ongoing terrain tracking & pattern work</li>
+						<li>Between-session voice/text support</li>
+						<li>Custom integrative protocols</li>
+						<li>Priority scheduling</li>
+					</ul>
+					<a href="index.html" class="cta-btn">Begin →</a>
+				</div>
+
+				<div class="pricing-card" data-reveal data-delay="3">
+					<div class="pricing-tier">Premium</div>
+					<h3>Full-Spectrum Advisory</h3>
+					<div class="pricing-amount">$10,000<span class="pricing-suffix">+</span></div>
+					<div class="pricing-period">per month</div>
+					<p class="pricing-desc">Immersive, on-call advisory for those navigating high-stakes seasons. Extended sessions, real-time support, and the deepest level of integrative partnership.</p>
+					<ul class="pricing-features">
+						<li>Unlimited session access</li>
+						<li>On-call advisory between sessions</li>
+						<li>Extended deep-dive sessions (3+ hours)</li>
+						<li>Coordination with your existing team</li>
+						<li>Retreat & travel availability</li>
+					</ul>
+					<a href="index.html" class="cta-btn">Begin →</a>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 2: What's Included -->
+		<section class="section flex-col-center" data-stage="2">
+			<span class="section-label" data-reveal>What Every Engagement Includes</span>
+			<div class="grid-2" style="margin-top: 30px;">
+				<div class="card" data-reveal data-delay="1">
+					<h3>Cross-Disciplinary Perception</h3>
+					<p>Every session draws from 12+ disciplines — psychology, somatic work, business strategy, intuitive reading, and more — synthesized into one conversation.</p>
+				</div>
+				<div class="card" data-reveal data-delay="2">
+					<h3>Psychic & Intuitive Insight</h3>
+					<p>Not an add-on. A core modality. Intuitive perception reveals patterns and root structures that conversation alone cannot access.</p>
+				</div>
+				<div class="card" data-reveal data-delay="3">
+					<h3>Complete Confidentiality</h3>
+					<p>This work touches the most sensitive layers of life. Everything shared is held with absolute discretion and professional care.</p>
+				</div>
+				<div class="card" data-reveal data-delay="4">
+					<h3>A Living, Evolving Process</h3>
+					<p>No rigid protocols. No cookie-cutter frameworks. Each engagement adapts to what's alive in you — session by session, season by season.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 3: FAQ -->
+		<section class="section flex-col-center" data-stage="3">
+			<span class="section-label" data-reveal>Common Questions</span>
+			<h2 class="section-heading" data-reveal data-delay="1">Before you <em>begin</em></h2>
+			<div class="faq-section" style="margin-top: 30px;">
+				<div class="faq-item" data-reveal data-delay="1">
+					<h4>How do I know which tier is right for me?</h4>
+					<p>Start with the Intensive if you want clarity on a specific issue. Choose Monthly Advisory if you're ready for sustained transformation. Premium is for those in complex, high-stakes seasons who need depth and availability.</p>
+				</div>
+				<div class="faq-item" data-reveal data-delay="2">
+					<h4>Can I start with an Intensive and upgrade later?</h4>
+					<p>Absolutely. Many clients begin with a 3-Hour Deep Dive and transition into monthly work once they experience the depth of the process.</p>
+				</div>
+				<div class="faq-item" data-reveal data-delay="3">
+					<h4>What if I've tried coaching / therapy / consulting before?</h4>
+					<p>This isn't any of those things — though it draws from all of them. Integrative advising works in the spaces between disciplines, addressing what no single modality can hold alone.</p>
+				</div>
+				<div class="faq-item" data-reveal data-delay="4">
+					<h4>Is this work done virtually or in person?</h4>
+					<p>Both are available. Most sessions are conducted via video call for accessibility. In-person and retreat formats are available at the Premium level.</p>
+				</div>
+			</div>
+		</section>
+
+		<!-- Section 4: CTA -->
+		<section class="section cta-section" data-stage="4">
+			<h2 data-reveal>The right time is<br>when you're <em>ready.</em></h2>
+			<p class="cta-sub" data-reveal data-delay="1">No pressure. No sales calls. Just a quiet form where you can share what's alive — and we'll take it from there.</p>
+			<a href="index.html" class="cta-btn" data-reveal data-delay="2">Plant the First Seed →</a>
+		</section>
+	</div>
+
+	<footer class="site-footer">
+		<div class="site-footer-inner">
+			<div class="sf-brand">
+				<div class="sf-brand-name">Integrative Advising</div>
+				<p class="sf-brand-desc">Interdisciplinary guidance that reaches the roots conventional disciplines can't find.</p>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Explore</div>
+				<a href="about.html">About</a>
+				<a href="philosophy.html">Philosophy</a>
+				<a href="approach.html">Approach</a>
+				<a href="pricing.html">Pricing</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Resources</div>
+				<a href="testimonials.html">Testimonials</a>
+				<a href="javascript:void(0)">Field Notes</a>
+				<a href="javascript:void(0)">FAQ</a>
+			</div>
+			<div class="sf-col">
+				<div class="sf-col-title">Connect</div>
+				<a href="javascript:void(0)">Book a Session</a>
+				<a href="javascript:void(0)">Contact</a>
+				<a href="javascript:void(0)">Instagram</a>
+			</div>
+		</div>
+		<div class="sf-bottom">
+			<span class="sf-copy">© 2025 Integrative Advising. All rights reserved.</span>
+			<div class="sf-socials">
+				<a href="javascript:void(0)">Instagram</a>
+				<a href="javascript:void(0)">LinkedIn</a>
+				<a href="javascript:void(0)">Substack</a>
+			</div>
+		</div>
+	</footer>
+
+	<script type="module">
+		import { initGrassEngine } from './grass-engine.js';
+
+		await initGrassEngine({
+			navAlwaysVisible: true,
+			cameraStart: [0, 9, 22],
+			// Camera: wide overview that slowly tightens as commitment deepens
+			cameraPath: [
+				[0.00,  0.0,  9.0, 22.0,  0, 1.5, 0, 24, 1, 1, 10, 14, 5, 1, 40],   // Hero — wide, high
+				[0.30,  0.0,  7.0, 17.0,  0, 0.5, 0, 16, 1, 1,  8, 10, 5, 1, 30],   // Pricing cards — centered, slightly closer
+				[0.55, -3.0,  5.0, 14.0,  0, 0.0, 0, 12, 1, 1,  6,  8, 5, 0.5, 20],  // What's included — shifted left
+				[0.75,  2.0,  4.0, 12.0,  0, 0.5, 0,  8, 1, 1,  5, 10, 5, 0.5, 18],  // FAQ — natural
+				[1.00,  0.0,  2.0,  4.0,  0, -1.0, 0, 16, 1, 0, 20, 18, 19, 3, 12],  // CTA — intimate
+			],
+			stageColors: [
+				{ at: 0.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.3, windAmplitude: 0.21, bladeHeight: 1.6, fogStart: 6.5, fogEnd: 12, fogIntensity: 1 },
+				{ at: 0.3, bladeBase: '#000e02', bladeTip: '#e6cc80', goldenTip: '#a96a28', greenTip: '#304e0c', mid: '#131e04', fog: '#000000', windSpeed: 1.0, windAmplitude: 0.16, bladeHeight: 1.6, fogStart: 6.5, fogEnd: 12, fogIntensity: 1 },
+				{ at: 0.7, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 1.3, windAmplitude: 0.21, bladeHeight: 1.6, fogStart: 6, fogEnd: 12, fogIntensity: 1 },
+				{ at: 1.0, bladeBase: '#0e1e04', bladeTip: '#c8b840', goldenTip: '#d4b838', greenTip: '#4a7a14', mid: '#2d4e0e', fog: '#000000', windSpeed: 0.8, windAmplitude: 0.15, bladeHeight: 0.8, fogStart: 4, fogEnd: 9, fogIntensity: 1 },
+			],
+		});
+	</script>
+</body>
+</html>
